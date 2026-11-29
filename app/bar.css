@@ -22,3 +22,10 @@
 .drink .price{position:relative;margin-top:auto;display:inline-flex;align-items:baseline;gap:3px;padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.1) inset;font-weight:800;font-size:20px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#fff}
 .drink .price small{font-size:14px;font-weight:700;color:rgba(255,255,255,.7)}
 @media(prefers-reduced-motion:reduce){.drink .fl{animation:none}.drink,.drink svg,.drink .art img{transition:none}}
+@media(max-width:700px){
+  .drink .fl{animation:none}
+  .drink svg,.drink .art img{filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+  .drink:hover{transform:none}
+  .drink:hover svg,.drink:hover .art img{transform:none}
+  .drink .art::after{filter:none}
+}

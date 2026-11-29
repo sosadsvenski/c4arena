@@ -143,6 +143,25 @@
   .sticky-cta .st span {
     display: none;
   }
+  .sticky-cta {
+    gap: 8px;
+  }
+  .sticky-cta .cta-big {
+    padding-inline: 12px;
+  }
+  .sticky-cta .st b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .sticky-cta {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .cta-big,
+  .cta-big::before {
+    animation: none;
+  }
 }
 @media (min-width: 800px) {
   .sticky-cta {

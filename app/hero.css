@@ -617,14 +617,19 @@
 
 /* ---------- ОПТИМИЗАЦИЯ ДЛЯ ТЕЛЕФОНОВ ---------- */
 @media (max-width: 700px) {
-  /* самые дорогие эффекты упрощаем: без размытия и движения фото, меньше искр и свечения */
+  /* Убираем дорогие непрерывные эффекты на телефонах. */
   .hbg .photo-bg {
     inset: 0;
     filter: none;
     animation: none;
   }
   .hbg .blob {
-    filter: blur(52px);
+    filter: blur(36px);
+    will-change: auto;
+    animation: none;
+  }
+  .hbg .floor {
+    display: none;
   }
   .hbg .scanlines {
     display: none;
@@ -634,6 +639,30 @@
   }
   .halo {
     filter: blur(16px);
+    animation: none;
+  }
+  .ring,
+  .ring.r2,
+  .ring.r3,
+  .fl-a,
+  .fl-b,
+  .fl-c,
+  .txt .sh,
+  .l-bomb .scan,
+  .l-bomb .led {
+    animation: none !important;
+  }
+  .layer {
+    will-change: auto;
+  }
+  .hx-stat {
+    padding-inline: 8px;
+  }
+  .hx-stat b {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+  .hx-stat span {
+    font-size: 11px;
   }
 }
 /* когда hero вне экрана — анимации на паузе (экономит батарею) */
