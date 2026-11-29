@@ -145,7 +145,7 @@ export default function HallMap() {
                 <b>ПК №{active}</b>
                 <small>{zone.name}</small>
               </div>
-              {isTrio(active) && <span className="sc-top">⚡ TOP</span>}
+              {isTrio(active) && <span className="sc-top">⚡ ТОП</span>}
             </div>
             <dl className="sc-r">
               <div className="g">

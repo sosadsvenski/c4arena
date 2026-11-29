@@ -45,6 +45,7 @@ export const navLinks = [
   { label: "Железо", href: "#hardware" },
   { label: "Тарифы", href: "#pricing" },
   { label: "Бар", href: "#bar" },
+  { label: "Правила", href: "#rules" },
   { label: "Контакты", href: "#contacts" },
 ];
 

@@ -1,39 +1,27 @@
-# C4 КИБЕР АРЕНА — Landing Page
+# C4 КИБЕР АРЕНА
 
-Next.js (App Router) + Tailwind CSS. Без бэкенда и CMS.
+В репозитории два независимых сайта:
 
-## Запуск
+- `docs/` — основной сайт клуба.
+- `club-landing/` — отдельный статичный инфо-сайт с меню бара, медиа, помощью и правилами.
+- Корневое приложение — Next.js-исходник основного сайта.
+
+## GitHub Pages
+
+Workflow `.github/workflows/deploy.yml` публикует оба сайта при push в `main`.
+В настройках репозитория выберите `Settings → Pages → Build and deployment → Source → GitHub Actions`.
+
+После успешного workflow основной сайт доступен по адресу
+`https://sosadsvenski.github.io/c4arena/`, а отдельный инфо-сайт — по адресу
+`https://sosadsvenski.github.io/c4arena/club-landing/`.
+
+## Разработка Next.js-приложения
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production-сборка
+npm run dev
+npm run build
 npm start
 ```
 
-Нужен Node.js 18.18+ (лучше 20+).
-
-## Что редактировать
-
-Все цены, характеристики ПК, ссылки и тексты — в одном файле: `data/config.ts`.
-
-- `siteConfig` — название, ссылка на Telegram, контакты (пустые поля скрываются)
-- `zones` — игровые зоны и железо
-- `tariffs` — тарифная сетка
-- `hallMap` — расположение мест на схеме зала
-
-Фотографии лежат в `public/images/` (взяты из ТЗ).
-
-## Структура
-
-```
-app/            layout, page, глобальные стили
-components/     Header, Hero, About, Zones, Pricing, HallMap, Contacts, Footer
-data/config.ts  вся конфигурация
-public/images/  логотип и фото зала
-```
-
-## Демо на GitHub Pages
-
-В папке `docs/` лежит готовая статичная демо-версия (один `index.html` + картинки).
-`Settings → Pages → Deploy from a branch → main → /docs`.
+Для редактирования контента корневого приложения используйте `data/config.ts`.

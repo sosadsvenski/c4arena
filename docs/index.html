@@ -1444,6 +1444,15 @@ a,button,[role=tab]{-webkit-tap-highlight-color:transparent;touch-action:manipul
 .tar .btn{width:100%;margin-top:18px}
 .note{text-align:center;font-size:12px;color:rgba(255,255,255,.4);margin:20px 0 0}
 
+/* Правила клуба */
+.rules{padding-top:48px}
+.rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none;counter-reset:club-rule}
+.rule{display:flex;align-items:flex-start;gap:14px;padding:18px;border-radius:20px;background:rgba(255,255,255,.045);box-shadow:0 0 0 1px var(--line) inset;counter-increment:club-rule}
+.rule::before{display:grid;flex:none;width:36px;height:36px;place-items:center;border-radius:12px;background:rgba(255,43,214,.12);color:var(--pink);content:counter(club-rule,decimal-leading-zero);font:800 12px var(--font-head)}
+.rule h3{margin:2px 0 5px;font:700 15px var(--font-head)}
+.rule p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+@media(max-width:699px){.rules-grid{grid-template-columns:1fr}}
+
 /* contacts */
 .ct{margin-top:clamp(44px,9vw,84px);border-radius:32px;padding:34px 22px;background:radial-gradient(500px 300px at 85% 0,rgba(139,92,246,.35),transparent 70%),radial-gradient(500px 300px at 0 100%,rgba(34,230,255,.2),transparent 70%),var(--surface);overflow:hidden}
 .ct .h2{max-width:560px}
@@ -1501,7 +1510,7 @@ footer a:hover{color:var(--cyan)}
     <div class="bar">
       <a href="#top" class="brand" aria-label="C4 КИБЕР АРЕНА"><img src="images/logo.jpg" alt="" width="34" height="34"><span>C4 <b>КИБЕР АРЕНА</b></span></a>
       <nav class="d" aria-label="Основная навигация">
-        <a href="#about">О клубе</a><a href="#hardware">Железо</a><a href="#pricing">Тарифы</a><a href="#bar">Бар</a><a href="#contacts">Контакты</a>
+        <a href="#about">О клубе</a><a href="#hardware">Железо</a><a href="#pricing">Тарифы</a><a href="#bar">Бар</a><a href="#rules">Правила</a><a href="#contacts">Контакты</a>
       </nav>
       <div class="right">
         <a class="btn" href="https://t.me/c4admin" target="_blank" rel="noopener">Забронировать</a>
@@ -1509,7 +1518,7 @@ footer a:hover{color:var(--cyan)}
       </div>
     </div>
     <nav id="menu" aria-label="Мобильная навигация">
-      <a class="l" href="#about">О клубе</a><a class="l" href="#hardware">Железо</a><a class="l" href="#pricing">Тарифы</a><a class="l" href="#bar">Бар</a><a class="l" href="#contacts">Контакты</a>
+      <a class="l" href="#about">О клубе</a><a class="l" href="#hardware">Железо</a><a class="l" href="#pricing">Тарифы</a><a class="l" href="#bar">Бар</a><a class="l" href="#rules">Правила</a><a class="l" href="#contacts">Контакты</a>
       <a class="btn" href="https://t.me/c4admin" target="_blank" rel="noopener">Забронировать</a>
     </nav>
   </div>
@@ -1595,7 +1604,7 @@ footer a:hover{color:var(--cyan)}
     <i class="gl" aria-hidden="true"></i>
     <div class="tabs" role="tablist" aria-label="Игровая зона">
       <button type="button" role="tab" id="t-halls" aria-selected="true" aria-controls="panel" data-z="halls">Два общих зала<small>17 ПК · №1–17</small></button>
-      <button type="button" role="tab" id="t-trio" aria-selected="false" tabindex="-1" aria-controls="panel" data-z="trio">Трио зона <em class="hot">TOP</em><small>3 ПК · №18–20</small></button>
+      <button type="button" role="tab" id="t-trio" aria-selected="false" tabindex="-1" aria-controls="panel" data-z="trio">Трио зона <em class="hot">ТОП</em><small>3 ПК · №18–20</small></button>
     </div>
     <div class="sg" id="panel" role="tabpanel" aria-labelledby="t-halls">
       <div class="pc" id="pc"></div>
@@ -1676,6 +1685,21 @@ footer a:hover{color:var(--cyan)}
   </ul>
 </section>
 
+<section class="s wrap rules" id="rules">
+  <span class="eyebrow">Важно знать</span>
+  <h2 class="h2">Правила клуба</h2>
+  <p class="note" style="text-align:left;max-width:680px;margin:12px 0 0">Пожалуйста, соблюдайте правила — они помогают сохранить комфорт и технику для всех гостей.</p>
+  <ol class="rules-grid">
+    <li class="rule"><div><h3>Вход в клуб</h3><p>Гостям в состоянии алкогольного или наркотического опьянения отказываем во входе.</p></div></li>
+    <li class="rule"><div><h3>Бережное отношение к технике</h3><p>Запрещено бить по столу, периферии и монитору, класть ноги на стол или вставать на кресло. Не переключайте провода самостоятельно — для подключения своих девайсов позовите администратора. О любых поломках сообщайте до начала сессии.</p></div></li>
+    <li class="rule"><div><h3>Личные аккаунты</h3><p>После завершения игры обязательно выходите из личных аккаунтов.</p></div></li>
+    <li class="rule"><div><h3>Без табака и алкоголя</h3><p>На всей территории клуба запрещены сигареты и любые алкогольные напитки.</p></div></li>
+    <li class="rule"><div><h3>Чистота за ПК</h3><p>За игровым столом разрешены только напитки в закрытой таре и сухие снеки. Горячая и жирная еда (бургеры, шаурма, пицца, соусы) допускается только в лаунж-зоне.</p></div></li>
+    <li class="rule"><div><h3>Порядок и тишина</h3><p>Играйте только в наушниках. Громкие крики, оскорбления гостей или персонала, сон за ПК и присутствие зрителей «за спиной» запрещены.</p></div></li>
+    <li class="rule"><div><h3>Бронь и оплата</h3><p>Бронь удерживается 15 минут. Активированные пакеты времени («Утро», «День», «Ночь») не ставятся на паузу, не делятся и не возвращаются на баланс.</p></div></li>
+  </ol>
+</section>
+
 <section class="wrap" id="contacts">
   <div class="ct gb">
     <span class="eyebrow">Контакты</span>
@@ -1744,7 +1768,7 @@ footer a:hover{color:var(--cyan)}
     if(n===null){card.setAttribute('data-z','halls');card.innerHTML='<p class="mapcap" style="margin:90px 0">Выберите место на схеме, чтобы увидеть характеристики</p>';return}
     var trio=n>=18,d=SP[trio?'trio':'halls'];
     card.setAttribute('data-z',trio?'trio':'halls');
-    card.innerHTML='<div class="sc"><div class="sc-h"><span class="sc-n">'+n+'</span><div><b>ПК №'+n+'</b><small>'+d.z+'</small></div>'+(trio?'<span class="sc-top">⚡ TOP</span>':'')+'</div>'+
+    card.innerHTML='<div class="sc"><div class="sc-h"><span class="sc-n">'+n+'</span><div><b>ПК №'+n+'</b><small>'+d.z+'</small></div>'+(trio?'<span class="sc-top">⚡ ТОП</span>':'')+'</div>'+
       '<dl class="sc-r"><div class="g"><dt>Видеокарта</dt><dd>'+d.gpu+'</dd></div><div><dt>Процессор</dt><dd>'+d.cpu+'</dd></div><div><dt>ОЗУ</dt><dd>'+d.ram+'</dd></div></dl>'+
       '<div class="sc-f"><span>от <b>95 ₽</b> / час</span><a class="sc-btn" href="https://t.me/c4admin" target="_blank" rel="noopener">Забронировать №'+n+'</a></div></div>';
   }
