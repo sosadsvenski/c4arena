@@ -36,25 +36,23 @@
 .seat:focus-visible {
   transform: scale(1.1);
 }
-.seat.sel .b {
-  filter: drop-shadow(0 0 6px var(--sc));
-}
-
 /* карточка характеристик */
 .seatcard {
   --zc: #22e6ff;
   --zc2: rgba(34, 230, 255, 0.18);
+  --zc-end: #58a6ff;
   margin-top: 14px;
   padding: 14px 16px 16px;
   min-height: 238px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09) inset;
-  transition: box-shadow 0.3s;
+  transition: box-shadow 0.4s ease;
 }
 .seatcard[data-z="trio"] {
   --zc: #ff2bd6;
   --zc2: rgba(255, 43, 214, 0.22);
+  --zc-end: #a855f7;
   box-shadow: 0 0 0 1px rgba(255, 43, 214, 0.45) inset, 0 0 34px rgba(255, 43, 214, 0.14);
 }
 .seatcard .sc {
@@ -178,9 +176,57 @@
     width: 100%;
   }
 }
+@media (min-width: 900px) {
+  .seatcard {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .sc-n {
+    background: linear-gradient(135deg, var(--zc), var(--zc-end));
+  }
+  .sc-btn {
+    background: linear-gradient(110deg, var(--zc), var(--zc-end));
+  }
+  .seatcard::before,
+  .seatcard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .seatcard::before {
+    background: radial-gradient(ellipse at 100% 0, rgba(34, 230, 255, 0.12), transparent 68%);
+    opacity: 1;
+  }
+  .seatcard::after {
+    background: radial-gradient(ellipse at 100% 0, rgba(255, 43, 214, 0.14), transparent 68%);
+    opacity: 0;
+  }
+  .seatcard[data-z="trio"]::before {
+    opacity: 0;
+  }
+  .seatcard[data-z="trio"]::after {
+    opacity: 1;
+  }
+  .seatcard .sc,
+  .seatcard > .mapcap {
+    position: relative;
+    z-index: 1;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .seatcard .sc {
     animation: none;
+  }
+  .seatcard,
+  .seatcard::before,
+  .seatcard::after,
+  .sc-btn {
+    transition: none;
   }
   .seat {
     transition: none;

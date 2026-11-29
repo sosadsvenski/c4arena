@@ -985,25 +985,23 @@ td{padding:14px 20px;border-top:1px solid var(--line)}
 .seat:focus-visible {
   transform: scale(1.1);
 }
-.seat.sel .b {
-  filter: drop-shadow(0 0 6px var(--sc));
-}
-
 /* карточка характеристик */
 .seatcard {
   --zc: #22e6ff;
   --zc2: rgba(34, 230, 255, 0.18);
+  --zc-end: #58a6ff;
   margin-top: 14px;
   padding: 14px 16px 16px;
   min-height: 238px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09) inset;
-  transition: box-shadow 0.3s;
+  transition: box-shadow 0.4s ease;
 }
 .seatcard[data-z="trio"] {
   --zc: #ff2bd6;
   --zc2: rgba(255, 43, 214, 0.22);
+  --zc-end: #a855f7;
   box-shadow: 0 0 0 1px rgba(255, 43, 214, 0.45) inset, 0 0 34px rgba(255, 43, 214, 0.14);
 }
 .seatcard .sc {
@@ -1127,9 +1125,57 @@ td{padding:14px 20px;border-top:1px solid var(--line)}
     width: 100%;
   }
 }
+@media (min-width: 900px) {
+  .seatcard {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .sc-n {
+    background: linear-gradient(135deg, var(--zc), var(--zc-end));
+  }
+  .sc-btn {
+    background: linear-gradient(110deg, var(--zc), var(--zc-end));
+  }
+  .seatcard::before,
+  .seatcard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .seatcard::before {
+    background: radial-gradient(ellipse at 100% 0, rgba(34, 230, 255, 0.12), transparent 68%);
+    opacity: 1;
+  }
+  .seatcard::after {
+    background: radial-gradient(ellipse at 100% 0, rgba(255, 43, 214, 0.14), transparent 68%);
+    opacity: 0;
+  }
+  .seatcard[data-z="trio"]::before {
+    opacity: 0;
+  }
+  .seatcard[data-z="trio"]::after {
+    opacity: 1;
+  }
+  .seatcard .sc,
+  .seatcard > .mapcap {
+    position: relative;
+    z-index: 1;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .seatcard .sc {
     animation: none;
+  }
+  .seatcard,
+  .seatcard::before,
+  .seatcard::after,
+  .sc-btn {
+    transition: none;
   }
   .seat {
     transition: none;
@@ -1668,7 +1714,7 @@ footer a:hover{color:var(--cyan)}
     [4,30,153],[3,30,186],[2,30,219],[1,107,219]];
   var s='<svg viewBox="0 0 360 250" role="img" aria-label="Схема клуба: 20 игровых мест, ПК 1–17 в общих залах, ПК 18–20 в трио-зоне">'+
   '<defs><pattern id="g" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="rgba(255,255,255,.05)" stroke-width=".5"/></pattern>'+
-  '<filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+  '<filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
   '<rect width="360" height="250" rx="8" fill="#090a0e"/><rect width="360" height="250" rx="8" fill="url(#g)"/>'+
   '<rect x="80" y="5" width="148" height="66" fill="none" stroke="rgba(255,43,214,.6)" stroke-width="1.5"/>'+
   '<line x1="235" y1="103" x2="235" y2="240" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>'+
@@ -1688,11 +1734,13 @@ footer a:hover{color:var(--cyan)}
   /* ---- характеристики места по наведению / нажатию ---- */
   var SP={halls:{z:'Два общих зала',gpu:'RTX 4060 Ti / RTX 4060',cpu:'Intel Core i5 (12400F – 13400F)',ram:'16 GB'},
           trio:{z:'Трио зона',gpu:'RTX 5070',cpu:'Intel Core i5 14600KF',ram:'32 GB'}};
-  var mapEl=document.getElementById('map'),card=document.getElementById('seatcard'),pinned=18,hov=null;
+  var mapEl=document.getElementById('map'),card=document.getElementById('seatcard'),pinned=18,hov=null,rendered=null;
   function seatOf(t){return t.closest?t.closest('.seat'):null}
   function paint(){
     var n=hov!==null?hov:pinned;
     [].forEach.call(mapEl.querySelectorAll('.seat'),function(g){var k=+g.getAttribute('data-n');g.classList.toggle('sel',k===pinned);g.classList.toggle('hv',k===hov);g.setAttribute('aria-pressed',k===pinned)});
+    if(n===rendered)return;
+    rendered=n;
     if(n===null){card.setAttribute('data-z','halls');card.innerHTML='<p class="mapcap" style="margin:90px 0">Выберите место на схеме, чтобы увидеть характеристики</p>';return}
     var trio=n>=18,d=SP[trio?'trio':'halls'];
     card.setAttribute('data-z',trio?'trio':'halls');
