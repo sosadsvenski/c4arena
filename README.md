@@ -35,10 +35,5 @@ public/images/  логотип и фото зала
 
 ## Демо на GitHub Pages
 
-В папке `docs/` лежит готовая статичная демо-версия сайта (один `index.html` + картинки), ей не нужна сборка.
-
-1. Залейте репозиторий на GitHub.
-2. `Settings → Pages → Build and deployment → Source: Deploy from a branch`, ветка `main`, папка `/docs`.
-3. Через минуту демо откроется на `https://<ваш-логин>.github.io/<имя-репозитория>/`.
-
-Демо в `docs/` — отдельная статичная копия дизайна, она не пересобирается из Next-проекта автоматически.
+В папке `docs/` лежит готовая статичная демо-версия (один `index.html` + картинки).
+`Settings → Pages → Deploy from a branch → main → /docs`.

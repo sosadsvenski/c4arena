@@ -89,7 +89,7 @@ export const zones: Zone[] = [
     cpu: "Intel Core i5 (12400F – 13400F)",
     gpu: "RTX 4060 Ti / RTX 4060",
     ram: "16 GB",
-    image: "/images/hall-2.jpg",
+    image: "/images/hall-2.webp",
     accent: "cyan",
     tag: "Игровая конфигурация",
     level: 6,
@@ -103,7 +103,7 @@ export const zones: Zone[] = [
     cpu: "Intel Core i5 14600KF",
     gpu: "RTX 5070",
     ram: "32 GB",
-    image: "/images/hall-4.jpg",
+    image: "/images/hall-4.webp",
     accent: "pink",
     tag: "Топ-конфигурация клуба",
     level: 10,
@@ -224,4 +224,4 @@ export const barMenu: { title: string; currency: string; groups: DrinkGroup[] } 
   ],
 };
 
-export const gallery =["/images/hall-1.jpg", "/images/hall-2.jpg", "/images/hall-3.jpg", "/images/hall-4.jpg"];
+export const gallery =["/images/hall-1.webp", "/images/hall-2.webp", "/images/hall-3.webp", "/images/hall-4.webp"];

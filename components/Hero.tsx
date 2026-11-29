@@ -31,7 +31,7 @@ export default function Hero() {
     <section id="top" className="hero pt-16">
       {/* ФОН: фото зала, дрейфующие неоновые пятна, пол-сетка, искры */}
       <div className="hbg" aria-hidden="true">
-        <div className="photo-bg" style={{ "--photo": "url(/images/hall-2.jpg)" } as CSSProperties} />
+        <div className="photo-bg" style={{ "--photo": "url(/images/hall-2.webp)" } as CSSProperties} />
         <div className="shade" />
         <span className="blob b1" />
         <span className="blob b2" />
